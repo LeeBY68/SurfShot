@@ -1,0 +1,58 @@
+/* Project-specific additions on top of the Nerfies styles. */
+.container.page-width { max-width: 1250px; padding: 0 1.5rem; }
+.publication-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.publication-links .link-block .button { margin: 5px 0; }
+.publication-links .button.is-soon { background-color: #7a7a7a; border-color: transparent; color: #fff; cursor: default; }
+.main-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+.main-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.title.is-3 { font-family: 'Google Sans', sans-serif; }
+/* Method */
+.method-lead { font-size: 1.15rem; text-align: center; max-width: 900px; margin: 0 auto 1.5rem; }
+.method-figure { margin: 0 auto; }
+.method-figure img { display: block; width: 100%; height: auto; }
+.method-caption { text-align: center; color: #4a4a4a; font-size: .95rem; margin: .75rem auto 3rem; max-width: 900px; }
+.component { margin-bottom: 2.5rem !important; }
+.component-tag { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; font-weight: 700; color: #3273dc; margin-bottom: .25rem; }
+.component .title.is-4 { font-family: 'Google Sans', sans-serif; margin-bottom: .9rem; }
+.component ul { list-style: disc; margin-left: 1.2rem; }
+.component li { margin-bottom: .45rem; }
+.component-figure { display: block; width: 100%; height: auto; }
+@media (min-width: 769px) { .component.is-reversed { flex-direction: row; } }
+@media (max-width: 768px) { .component.is-reversed { display: flex; flex-direction: column-reverse; } }
+/* Results */
+.result-hint { color: #7a7a7a; margin: -.5rem 0 1rem; }
+.result-carousel { margin-top: 2.5rem; }
+.result-group { font-family: 'Google Sans', sans-serif; margin-bottom: .4rem !important; }
+.result-desc { color: #4a4a4a; margin-bottom: .8rem; }
+.rc-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
+.rc-arrow { width: 44px; height: 44px; border-radius: 50%; border: none; background: #363636; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; padding-bottom: 4px; }
+.rc-arrow:hover { background: #3273dc; }
+.rc-title { text-align: center; }
+.rc-name { font-family: 'Google Sans', sans-serif; font-size: 1.3rem; font-weight: 600; }
+.rc-count { color: #7a7a7a; margin-left: .6rem; font-size: .95rem; }
+.rc-source { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.rc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
+.rc-label { font-weight: 600; margin-bottom: .25rem; color: #363636; }
+.rc-label.is-ours { color: #3273dc; }
+.rc-wipe { position: relative; cursor: ew-resize; touch-action: none; user-select: none; border-radius: 6px; overflow: hidden; background: #000; }
+.rc-wipe canvas { display: block; width: 100%; height: auto; }
+.rc-handle { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #5fd3f3; pointer-events: none; }
+.rc-handle span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; background: #0b4f63; color: #fff; display: flex; align-items: center; justify-content: center; font-size: .9rem; border: 2px solid #5fd3f3; }
+.rc-tags { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: .2rem .45rem; font-size: .75rem; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.55)); pointer-events: none; }
+.rc-applabels { display: grid; grid-template-columns: 1fr 1fr; text-align: center; }
+.rc-appvideo { display: block; width: 100%; height: auto; border-radius: 6px; background: #000; }
+.rc-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin-top: .8rem; }
+.rc-dot { border: 1px solid #dbdbdb; background: #fff; border-radius: 999px; padding: .2rem .75rem; font-size: .85rem; cursor: pointer; color: #4a4a4a; }
+.rc-dot:hover { border-color: #3273dc; }
+.rc-dot.is-active { background: #3273dc; border-color: #3273dc; color: #fff; }
+@media (max-width: 768px) { .rc-grid { grid-template-columns: 1fr; } }
+/* SurfShot logo, placed before the title */
+.title-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 1.5rem; }
+.title-row .publication-title { margin-bottom: 0 !important; }
+.brand-logo { position: relative; flex: none; display: inline-block; width: 122px; height: 106px; }
+.brand-wave { position: absolute; left: 8px; top: 0; width: 122px; height: 109px; }
+.brand-emoji { position: absolute; left: 21px; top: 24px; font-size: 80px; line-height: 1; }
+@media (max-width: 768px) { .title-row { flex-direction: column; gap: 8px; } }
+/* Footer credits: small italic, tight spacing */
+.footer { padding: 2rem 1.5rem 2.5rem; }
+.footer .content p { font-size: .8rem; font-style: italic; line-height: 1.4; margin-bottom: .25rem; color: #6b6b6b; }

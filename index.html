@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Video reshooting that anchors source-target correspondence to observed surfaces and injects it into attention and the starting state of generation.">
+  <meta name="keywords" content="video reshooting, camera control, video diffusion, positional encoding, structured noise">
+  <meta name="author" content="Boying Li, Cheng Zhang, Meng Wei, Jianfei Cai">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Surface-Anchored Correspondence Injection for Video Reshooting">
+  <meta property="og:description" content="Video reshooting that anchors source-target correspondence to observed surfaces and injects it into attention and the starting state of generation.">
+  <meta name="citation_title" content="Surface-Anchored Correspondence Injection for Video Reshooting">
+  <meta name="citation_author" content="Li, Boying">
+  <meta name="citation_author" content="Zhang, Cheng">
+  <meta name="citation_author" content="Wei, Meng">
+  <meta name="citation_author" content="Cai, Jianfei">
+  <meta name="citation_publication_date" content="2026">
+  <title>Surface-Anchored Correspondence Injection for Video Reshooting</title>
+  <link rel="icon" type="image/svg+xml" href="static/images/surfshot-emoji.svg">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/project.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container page-width">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <div class="title-row">
+              <span class="brand-logo" role="img" aria-label="SurfShot logo"><img src="static/images/wave.svg" alt="" class="brand-wave"><span class="brand-emoji" aria-hidden="true">&#x1F3C4;</span></span>
+              <h1 class="title is-1 publication-title">Surface-Anchored Correspondence Injection<br>for Video Reshooting</h1>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Boying Li,</span>
+              <span class="author-block">Cheng Zhang,</span>
+              <span class="author-block">Meng Wei,</span>
+              <span class="author-block">Jianfei Cai</span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Monash University</span>
+            </div>
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <span class="external-link button is-normal is-rounded is-dark is-soon">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv (Coming Soon)</span>
+                  </span>
+                </span>
+                <span class="link-block">
+                  <a href="#video" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-youtube"></i></span>
+                    <span>Video</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <span class="external-link button is-normal is-rounded is-dark is-soon">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code (Coming Soon)</span>
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0" id="video">
+    <div class="container page-width">
+      <div class="main-video">
+        <iframe src="https://www.youtube.com/embed/lrKsHTiK3wI?rel=0&amp;cc_load_policy=1&amp;cc_lang_pref=en" title="Surface-Anchored Correspondence Injection for Video Reshooting" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="section has-background-white-ter" id="abstract">
+    <div class="container page-width">
+      <h2 class="title is-3 has-text-centered">Abstract</h2>
+      <div class="content has-text-justified">
+        <p>Video reshooting aims to change the camera trajectory of an existing video while preserving the recorded event. High-quality results depend on stable correspondence between source and target views in space, time, and appearance. Existing methods either leave this correspondence implicit or inject it indirectly through warped source renderings. We instead propose a new paradigm, in which a framework anchors source&ndash;target correspondence to observed surfaces and injects it directly into the network. First, a proposed unified camera&ndash;geometry positional encoding places local ray frames at observed surfaces, establishing token-level correspondence within attention, and reduces to its camera-only form where no surface is observed, maintaining reliable camera control under large camera motion. Second, we introduce surface-anchored noise, which transports information from the source video into the target views and, with the rendered source appearance, turns the starting state into a dense, cross-view carrier of spatial, temporal, and appearance correspondence. Injecting correspondence through both positional encoding and noise aligns the model&rsquo;s internal interactions with its generative starting state, enabling high-fidelity reshooting that is spatially aligned, temporally faithful, and appearance-consistent. Extensive experiments demonstrate that our method improves camera control and source-content preservation over state-of-the-art reshooting methods while maintaining strong temporal consistency across diverse and challenging camera trajectories, with only 3.8% additional parameters.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="container page-width">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+      <p class="method-lead">Instead of conveying source&ndash;target correspondence as projected guidance, we anchor it to the observed surfaces of the source video and inject it directly into the network, both into <strong>attention</strong> and into the <strong>starting state</strong> of generation.</p>
+      <figure class="method-figure">
+        <img src="static/images/pipeline.jpg" alt="Overview of the method" loading="lazy">
+      </figure>
+      <p class="method-caption">An estimate of the observed scene from the source video is projected into the target views. This shared geometry drives both components, and the video diffusion transformer denoises the target tokens jointly with the source tokens.</p>
+
+      <div class="columns is-vcentered component">
+        <div class="column is-5">
+          <p class="component-tag">Correspondence in attention</p>
+          <h3 class="title is-4">Unified Camera&ndash;Geometry Positional Encoding</h3>
+          <ul>
+            <li>The local ray frame of each token is moved from its camera center to its <strong>observed surface point</strong>.</li>
+            <li>The relative transform between two tokens keeps the full SE(3) relation: its rotation describes the viewpoint change and its translation the displacement between observed surface points.</li>
+            <li>Tokens observing the same point have zero translation, so correspondence is <strong>given explicitly rather than inferred</strong>.</li>
+            <li>Where no surface is observed, the encoding reduces to its <strong>camera-only form</strong>, keeping camera control stable under large camera motion.</li>
+          </ul>
+        </div>
+        <div class="column is-7">
+          <img class="component-figure" src="static/images/encoding.jpg" alt="Unified camera-geometry positional encoding" loading="lazy">
+        </div>
+      </div>
+
+      <div class="columns is-vcentered component is-reversed">
+        <div class="column is-7">
+          <img class="component-figure" src="static/images/noise.jpg" alt="Surface-anchored noise" loading="lazy">
+        </div>
+        <div class="column is-5">
+          <p class="component-tag">Correspondence in the starting state</p>
+          <h3 class="title is-4">Surface-Anchored Noise</h3>
+          <ul>
+            <li>Source noise, warped along the optical flow of the source video, encodes the <strong>source motion</strong> as temporal correlation.</li>
+            <li>The noise is <strong>anchored to the observed surfaces</strong> and projected into the target cameras, so each target pixel inherits the noise of the source points it observes.</li>
+            <li>Blended with the rendered source appearance, it turns the starting state into a <strong>dense, cross-view carrier</strong> of spatial, temporal, and appearance correspondence.</li>
+            <li>The source tokens share the same noise, and no network parameters are added.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="comparisons">
+    <div class="container page-width">
+      <h2 class="title is-3 has-text-centered">Comparison</h2>
+      <p class="has-text-centered result-hint">Drag the divider on any video to compare the source projection with the generation. Use the arrows to switch samples.</p>
+      <div class="result-carousel" data-group="benchmarks">
+        <h3 class="title is-4 result-group">Vista4D and DAVIS Benchmarks</h3>
+        <p class="result-desc">On DAVIS, Manifold4D uses a fixed focal length.</p>
+        <div class="rc-bar">
+          <button class="rc-arrow rc-prev" aria-label="Previous sample">&#8249;</button>
+          <div class="rc-title"><span class="rc-name"></span><span class="rc-count"></span></div>
+          <button class="rc-arrow rc-next" aria-label="Next sample">&#8250;</button>
+        </div>
+        <div class="rc-stage"></div>
+        <div class="rc-dots"><button class="rc-dot" data-i="0">Snow Bike</button><button class="rc-dot" data-i="1">Truck Pose</button><button class="rc-dot" data-i="2">Snow Dog</button><button class="rc-dot" data-i="3">Paragliding Launch</button><button class="rc-dot" data-i="4">Bike Packing</button></div>
+      </div>
+      <div class="result-carousel" data-group="coverage">
+        <h3 class="title is-4 result-group">Camera Control Beyond Source Coverage</h3>
+        <p class="result-desc">Large camera motions with a fixed focal length (Snow Bike, Snowboard) and with large focal-length changes (Mountain Hike, Group Selfie, Martian Flag, Bed Shopping). Manifold4D uses a fixed focal length.</p>
+        <div class="rc-bar">
+          <button class="rc-arrow rc-prev" aria-label="Previous sample">&#8249;</button>
+          <div class="rc-title"><span class="rc-name"></span><span class="rc-count"></span></div>
+          <button class="rc-arrow rc-next" aria-label="Next sample">&#8250;</button>
+        </div>
+        <div class="rc-stage"></div>
+        <div class="rc-dots"><button class="rc-dot" data-i="0">Mountain Hike</button><button class="rc-dot" data-i="1">Snow Bike</button><button class="rc-dot" data-i="2">Snowboard</button><button class="rc-dot" data-i="3">Group Selfie</button><button class="rc-dot" data-i="4">Martian Flag</button><button class="rc-dot" data-i="5">Bed Shopping</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section has-background-white-ter" id="applications">
+    <div class="container page-width">
+      <h2 class="title is-3 has-text-centered">Applications</h2>
+      <div class="result-carousel" data-group="bullet">
+        <h3 class="title is-4 result-group">Bullet-Time Reshooting</h3>
+        <p class="result-desc">The source timestamp is held fixed while the camera orbits the subject, and the motion resumes after the orbit.</p>
+        <div class="rc-bar">
+          <button class="rc-arrow rc-prev" aria-label="Previous sample">&#8249;</button>
+          <div class="rc-title"><span class="rc-name"></span><span class="rc-count"></span></div>
+          <button class="rc-arrow rc-next" aria-label="Next sample">&#8250;</button>
+        </div>
+        <div class="rc-stage"></div>
+        <div class="rc-dots"><button class="rc-dot" data-i="0">Wave Turn</button><button class="rc-dot" data-i="1">Breakdance</button><button class="rc-dot" data-i="2">Parkour</button><button class="rc-dot" data-i="3">Barrel</button></div>
+      </div>
+      <div class="result-carousel" data-group="cinematic">
+        <h3 class="title is-4 result-group">Cinematic Camera Moves</h3>
+        <p class="result-desc">Joint control of camera pose and focal length enables shots such as dolly zooms, crane moves, pans, reframing, and reveals.</p>
+        <div class="rc-bar">
+          <button class="rc-arrow rc-prev" aria-label="Previous sample">&#8249;</button>
+          <div class="rc-title"><span class="rc-name"></span><span class="rc-count"></span></div>
+          <button class="rc-arrow rc-next" aria-label="Next sample">&#8250;</button>
+        </div>
+        <div class="rc-stage"></div>
+        <div class="rc-dots"><button class="rc-dot" data-i="0">Hitchcock Dolly Zoom</button><button class="rc-dot" data-i="1">Crane Above the Valley</button><button class="rc-dot" data-i="2">Rising Crane</button><button class="rc-dot" data-i="3">Counter Pan</button><button class="rc-dot" data-i="4">Reframing the Portrait</button><button class="rc-dot" data-i="5">Doorway Reveal</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container page-width content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@article{li2026surface,
+  title   = {Surface-Anchored Correspondence Injection for Video Reshooting},
+  author  = {Li, Boying and Zhang, Cheng and Wei, Meng and Cai, Jianfei},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container page-width">
+      <div class="content has-text-centered">
+        <p>Music in the video: &ldquo;Tears in Rain&rdquo; by Scott Buckley (CC BY 4.0).</p>
+        <p>This website is adapted from the <a href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies</a> project page and is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+<script id="results-data" type="application/json">{"coverage": {"kind": "compare", "cases": [{"id": "mountain-hike", "title": "Mountain Hike", "tile": [672, 384], "slots": {"Projection": [0, 0], "Vista4D": [672, 0], "Manifold4D": [1344, 0], "Holo4D": [0, 384], "Ours": [672, 384]}, "reveal": 46}, {"id": "snow-bike-wide", "title": "Snow Bike", "tile": [672, 384], "slots": {"Projection": [0, 0], "Vista4D": [672, 0], "Manifold4D": [1344, 0], "Holo4D": [0, 384], "Ours": [672, 384]}}, {"id": "snowboard-wide", "title": "Snowboard", "tile": [672, 384], "slots": {"Projection": [0, 0], "Vista4D": [672, 0], "Manifold4D": [1344, 0], "Holo4D": [0, 384], "Ours": [672, 384]}}, {"id": "group-selfie", "title": "Group Selfie", "tile": [672, 384], "slots": {"Projection": [0, 0], "Vista4D": [672, 0], "Manifold4D": [1344, 0], "Holo4D": [0, 384], "Ours": [672, 384]}}, {"id": "martian-flag", "title": "Martian Flag", "tile": [672, 384], "slots": {"Projection": [0, 0], "Vista4D": [672, 0], "Manifold4D": [1344, 0], "Holo4D": [0, 384], "Ours": [672, 384]}}, {"id": "bed-shopping", "title": "Bed Shopping", "tile": [672, 384], "slots": {"Projection": [0, 0], "Vista4D": [672, 0], "Manifold4D": [1344, 0], "Holo4D": [0, 384], "Ours": [672, 384]}}]}, "bullet": {"kind": "app", "cases": [{"id": "app-wave-turn", "title": "Wave Turn", "tile": [672, 384], "slots": {"Source": [0, 0], "Generation": [672, 0]}}, {"id": "app-breakdance", "title": "Breakdance", "tile": [672, 384], "slots": {"Source": [0, 0], "Generation": [672, 0]}}, {"id": "app-parkour", "title": "Parkour", "tile": [672, 384], "slots": {"Source": [0, 0], "Generation": [672, 0]}}, {"id": "app-barrel", "title": "Barrel", "tile": [672, 384], "slots": {"Source": [0, 0], "Generation": [672, 0]}}]}, "cinematic": {"kind": "app", "cases": [{"id": "app-hitchcock-dolly-zoom", "title": "Hitchcock Dolly Zoom", "tile": [672, 384], "slots": {"Source": [0, 0], "Generation": [672, 0]}}, {"id": "app-crane-above-the-valley", "title": "Crane Above the Valley", "tile": [672, 384], "slots": {"Source": [0, 0], "Generation": [672, 0]}}, {"id": "app-rising-crane", "title": "Rising Crane", "tile": [672, 384], "slots": {"Source": [0, 0], "Generation": [672, 0]}}, {"id": "app-counter-pan", "title": "Counter Pan", "tile": [672, 384], "slots": {"Source": [0, 0], "Generation": [672, 0]}}, {"id": "app-reframing-the-portrait", "title": "Reframing the Portrait", "tile": [672, 384], "slots": {"Source": [0, 0], "Generation": [672, 0]}}, {"id": "app-doorway-reveal", "title": "Doorway Reveal", "tile": [672, 384], "slots": {"Source": [0, 0], "Generation": [672, 0]}}]}, "benchmarks": {"kind": "compare", "cases": [{"id": "snow-bike", "title": "Snow Bike", "tile": [672, 384], "slots": {"Projection": [0, 0], "Vista4D": [672, 0], "Manifold4D": [1344, 0], "Holo4D": [0, 384], "Ours": [672, 384]}, "tag": "Vista4D"}, {"id": "truck-pose", "title": "Truck Pose", "tile": [672, 384], "slots": {"Projection": [0, 0], "Vista4D": [672, 0], "Manifold4D": [1344, 0], "Holo4D": [0, 384], "Ours": [672, 384]}, "tag": "Vista4D"}, {"id": "snow-dog", "title": "Snow Dog", "tile": [672, 384], "slots": {"Projection": [0, 0], "Vista4D": [672, 0], "Manifold4D": [1344, 0], "Holo4D": [0, 384], "Ours": [672, 384]}, "tag": "Vista4D"}, {"id": "paragliding", "title": "Paragliding Launch", "tile": [672, 384], "slots": {"Projection": [0, 0], "Vista4D": [672, 0], "Manifold4D": [1344, 0], "Holo4D": [0, 384], "Ours": [672, 384]}, "tag": "DAVIS"}, {"id": "bike-packing", "title": "Bike Packing", "tile": [672, 384], "slots": {"Projection": [0, 0], "Vista4D": [672, 0], "Manifold4D": [1344, 0], "Holo4D": [0, 384], "Ours": [672, 384]}, "tag": "DAVIS"}]}}</script>
+<script src="static/js/results.js"></script>
+</body>
+</html>

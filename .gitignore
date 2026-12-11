@@ -1,0 +1,10 @@
+webpage-assets/
+static/videos/teaser.mp4
+static/css/bulma-carousel.min.css
+static/css/bulma-slider.min.css
+static/js/bulma-carousel.min.js
+static/js/bulma-slider.min.js
+.DS_Store
+static/videos/video.mp4
+static/videos/narration.vtt
+static/videos/video_poster.jpg
