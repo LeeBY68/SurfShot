@@ -44,10 +44,21 @@
         p.handle.style.left = (reveal * 100) + '%';
         p.pct.textContent = Math.round(reveal * 100) + '%';
       });
-      if (visible && !video.paused) raf = requestAnimationFrame(draw);
     }
 
-    function startDraw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+    // Redraw once per decoded video frame (16 fps) rather than every display frame.
+    // A token keeps a single redraw chain alive when play fires repeatedly.
+    let chain = 0;
+    function loop(v, id) {
+      if (id !== chain || v !== video || !visible || v.paused) return;
+      draw();
+      schedule(v, id);
+    }
+    function schedule(v, id) {
+      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => loop(v, id));
+      else raf = requestAnimationFrame(() => loop(v, id));
+    }
+    function startDraw() { cancelAnimationFrame(raf); schedule(video, ++chain); }
 
     function bindDrag(wrap) {
       const move = e => {
