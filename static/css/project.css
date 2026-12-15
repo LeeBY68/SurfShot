@@ -30,7 +30,11 @@
 .rc-title { text-align: center; }
 .rc-name { font-family: 'Google Sans', sans-serif; font-size: 1.3rem; font-weight: 600; }
 .rc-count { color: #7a7a7a; margin-left: .6rem; font-size: .95rem; }
-.rc-source { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.rc-stage { position: relative; }
+.rc-source { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .01; z-index: 0; pointer-events: none; }
+.rc-grid, .rc-applabels, .rc-appvideo { position: relative; z-index: 1; }
+.rc-tap { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.55); border: 0; cursor: pointer; font: 600 1.1rem 'Google Sans', sans-serif; color: #363636; }
+.rc-tap span { background: #363636; color: #fff; border-radius: 999px; padding: .55rem 1.2rem; }
 .rc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
 .rc-label { font-weight: 600; margin-bottom: .25rem; color: #363636; }
 .rc-label.is-ours { color: #3273dc; }

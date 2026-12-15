@@ -12,6 +12,12 @@
     return e;
   }
 
+  // Mobile browsers autoplay only muted inline videos, set as attributes.
+  function prepVideo(v) {
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+    ['muted', 'playsinline', 'webkit-playsinline', 'loop'].forEach(a => v.setAttribute(a, ''));
+  }
+
   function setupCarousel(root) {
     const group = DATA[root.dataset.group];
     const stage = root.querySelector('.rc-stage');
@@ -58,6 +64,21 @@
       wrap.addEventListener('pointercancel', stop);
     }
 
+    function tryPlay() {
+      if (!video) return;
+      const v = video;
+      v.play().then(() => {
+        const t = stage.querySelector('.rc-tap'); if (t) t.remove();
+      }).catch(() => {
+        if (v !== video || stage.querySelector('.rc-tap')) return;
+        const tap = el('button', 'rc-tap');
+        tap.type = 'button';
+        tap.appendChild(el('span', '', '\u25B6 Tap to play'));
+        tap.addEventListener('click', () => { tap.remove(); v.play().catch(() => {}); });
+        stage.appendChild(tap);
+      });
+    }
+
     function show(i) {
       index = (i + group.cases.length) % group.cases.length;
       const c = group.cases[index];
@@ -69,7 +90,7 @@
       if (group.kind === 'compare') {
         reveal = (c.reveal ?? 32) / 100;
         video = el('video', 'rc-source');
-        Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'auto' });
+        prepVideo(video);
         video.src = `static/videos/atlas/${c.id}.mp4`;
         stage.appendChild(video);
         const grid = el('div', 'rc-grid');
@@ -103,11 +124,11 @@
         labels.appendChild(el('div', 'rc-label is-ours', 'Reshot video'));
         stage.appendChild(labels);
         video = el('video', 'rc-appvideo');
-        Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'auto' });
+        prepVideo(video);
         video.src = `static/videos/results/${c.id}.mp4`;
         stage.appendChild(video);
       }
-      if (visible) video.play().catch(() => {});
+      if (visible) tryPlay();
     }
 
     root.querySelector('.rc-prev').addEventListener('click', () => show(index - 1));
@@ -118,7 +139,7 @@
       entries.forEach(e => {
         visible = e.isIntersecting;
         if (!video) return;
-        if (visible) video.play().catch(() => {}); else video.pause();
+        if (visible) tryPlay(); else video.pause();
       });
     }, { rootMargin: '100px 0px', threshold: 0.05 }).observe(stage);
 
