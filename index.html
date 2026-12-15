@@ -130,6 +130,12 @@
           </ul>
         </div>
       </div>
+
+      <h3 class="title is-4 has-text-centered network-title">Network Architecture</h3>
+      <figure class="method-figure">
+        <img src="static/images/network.jpg" alt="Network architecture" loading="lazy">
+      </figure>
+      <p class="method-caption">(a) Each Wan Transformer block sums the outputs of self-attention and the spatial attention adapter. (b) Shared geometry anchors the ray frames and supplies the auxiliary mask. The projected mask is added to the token features before the query, key, and value projections. The positional operator acts on these projections and on the attention output. (c) Transported noise and warped appearance form the target starting state. The target latent and the source latent with paired noise are concatenated along time and patchified for denoising.</p>
     </div>
   </section>
 
