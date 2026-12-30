@@ -1,0 +1,34 @@
+{
+  "vista4d-85": {
+    "scene": "snow-bike_follow-crane-above",
+    "seed": 28591
+  },
+  "vista4d-99": {
+    "scene": "truck-pose_crane-below",
+    "seed": 32929
+  },
+  "vista4d-87": {
+    "scene": "snow-dog_crane-above",
+    "seed": 32953
+  },
+  "bigrotB-363": {
+    "scene": "snow-bike_orbit-outback90",
+    "seed": 28591
+  },
+  "zoom47-4": {
+    "scene": "mountain-hike_truck-ease150--zoom-t1-05",
+    "seed": 74326
+  },
+  "zoom47-36": {
+    "scene": "selfie-four_dolly-ease100--zoom-t3-01",
+    "seed": 11337
+  },
+  "zoom47-10": {
+    "scene": "martian-flag_truck-ease150--zoom-t1-11",
+    "seed": 67388
+  },
+  "zoom47-45": {
+    "scene": "bed-shopping_dolly-ease100--zoom-t3-10",
+    "seed": 32635
+  }
+}

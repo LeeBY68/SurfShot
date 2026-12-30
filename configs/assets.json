@@ -1,0 +1,21 @@
+{
+  "schema": "surfshot-assets-v1",
+  "model": "SurfShot-14B",
+  "version": "quick-demo-v1-rc1",
+  "files": [
+    {
+      "filename": "surfshot-14b.ckpt",
+      "version": "SurfShot-14B",
+      "bytes": 29649396314,
+      "sha256": "7c399be1b09f8980a946cf4dd03907c24fcd946a1fdb9a9bd553f6b23adf2a5a",
+      "url": null
+    },
+    {
+      "filename": "Wan2.1_VAE.pth",
+      "version": "Wan2.1@a064a6c71f5be440641209c07bf2a5ce7a2ff5e4",
+      "bytes": 507609880,
+      "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+      "url": null
+    }
+  ]
+}

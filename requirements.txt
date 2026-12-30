@@ -1,0 +1,8 @@
+-c constraints-cu124.txt
+numpy==2.2.6
+Pillow==12.2.0
+einops==0.8.2
+safetensors==0.8.0
+imageio==2.37.4
+imageio-ffmpeg==0.6.0
+tqdm==4.70.0

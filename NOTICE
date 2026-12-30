@@ -1,0 +1,18 @@
+SurfShot Quick Demo
+
+The Wan transformer, VAE and flow scheduler in
+diffsynth/ come from DiffSynth-Studio (Apache License 2.0), via ReCamMaster.
+See the public ReCamMaster source at
+https://github.com/KlingAIResearch/ReCamMaster/tree/fcf98bc86e876bb534518cd99e8a65b282f0f16e/diffsynth.
+ReCamMaster's MIT license is reproduced in LICENSE.ReCamMaster.
+The transformer has been modified for
+camera attention, source masking and separate source and target timesteps.
+The transformer reads a native state dictionary without conversion.
+
+The grid and unprojection functions are adapted from an equilib fork.
+The mask folding operation follows Vista4D's shuffle_mask. Both are covered
+by the Apache License 2.0 reproduced in LICENSE.Apache-2.0.
+PRoPE retains its MIT notice in thirdparty/prope/torch.py.
+
+These notices concern the identified components. Model weights, input clips,
+derived tensors and reference videos have separate terms.

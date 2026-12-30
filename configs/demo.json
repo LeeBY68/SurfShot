@@ -1,0 +1,9 @@
+{
+  "model": "SurfShot-14B",
+  "width": 832,
+  "height": 480,
+  "frames": 49,
+  "fps": 15,
+  "steps": 20,
+  "gamma": 0.75
+}
