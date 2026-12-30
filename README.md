@@ -1,12 +1,26 @@
-# 🎬 Surface-Anchored Correspondence Injection for Video Reshooting
+<h1 align="center">
+  <img src="images/surfshot-brand.png" width="48" align="middle" alt=""> SurfShot: Surface-Anchored Correspondence Injection for Video Reshooting
+</h1>
 
-[Boying Li](https://leeby68.github.io/), [Cheng Zhang](https://chengzhag.github.io/), [Meng Wei](https://github.com/Meng-Wei), [Jianfei Cai](https://jianfei-cai.github.io/)
+<p align="center">
+  <a href="https://leeby68.github.io/">Boying Li</a> ·
+  <a href="https://chengzhag.github.io/">Cheng Zhang</a> ·
+  <a href="https://github.com/Meng-Wei">Meng Wei</a> ·
+  <a href="https://jianfei-cai.github.io/">Jianfei Cai</a><br>
+  <em>Monash University</em>
+</p>
 
-Monash University
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.18434">Paper</a> ·
+  <a href="https://leeby68.github.io/SurfShot/">Project Page</a> ·
+  <a href="https://www.youtube.com/watch?v=lrKsHTiK3wI">Demo Video</a>
+</p>
 
-[Paper](https://arxiv.org/abs/2612.18434) · [Project Page](https://leeby68.github.io/SurfShot/) · [Demo Video](https://www.youtube.com/watch?v=lrKsHTiK3wI)
-
-[![SurfShot YouTube cover. Click to watch the demo.](https://i.ytimg.com/vi/lrKsHTiK3wI/maxresdefault.jpg)](https://www.youtube.com/watch?v=lrKsHTiK3wI)
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=lrKsHTiK3wI">
+    <img src="https://i.ytimg.com/vi/lrKsHTiK3wI/maxresdefault.jpg" width="800" alt="SurfShot YouTube cover. Click to watch the demo.">
+  </a>
+</p>
 
 ## 📢 Updates
 
@@ -33,10 +47,21 @@ python -m pip install -r requirements.txt
 
 ### 📦 Prepare Assets
 
-Run from the repository root. The demo reads local files and requires a precomputed cache for each example. Use authorized copies of the model weights and example files.
+Run these commands from the repository root to download both model weights into `../assets/weights/`.
 
-- Put [`surfshot-14b.ckpt`](https://huggingface.co/BoyingLi68/SurfShot-14B/resolve/213cc2393b7d3276ddc542068def553834dd7150/surfshot-14b.ckpt) and [`Wan2.1_VAE.pth`](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B/resolve/a064a6c71f5be440641209c07bf2a5ce7a2ff5e4/Wan2.1_VAE.pth) in `../assets/weights/`.
-- Put each example's `manifest.json`, `sample.safetensors` cache, `trajectory.json`, `source.mp4`, `projection.mp4`, and `reference.mp4` in `../assets/samples/<sample>/`.
+```sh
+python -m pip install huggingface_hub
+hf download BoyingLi68/SurfShot-14B surfshot-14b.ckpt \
+  --revision 213cc2393b7d3276ddc542068def553834dd7150 \
+  --local-dir ../assets/weights
+hf download Wan-AI/Wan2.1-T2V-14B Wan2.1_VAE.pth \
+  --revision a064a6c71f5be440641209c07bf2a5ce7a2ff5e4 \
+  --local-dir ../assets/weights
+```
+
+If the SurfShot model repository requires authentication, run `hf auth login` with an account that has access before downloading.
+
+The demo requires a prepared cache for each example. Put its `manifest.json`, `sample.safetensors`, `trajectory.json`, `source.mp4`, `projection.mp4`, and `reference.mp4` in `../assets/samples/<sample>/`.
 
 If you have the default sample archive, extract it next to the repository from the repository root.
 
