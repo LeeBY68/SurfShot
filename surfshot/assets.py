@@ -12,7 +12,8 @@ CONFIG = Path(__file__).resolve().parents[1] / "configs"
 DEFAULT = "zoom47-4"
 DIT = "surfshot-14b.ckpt"
 VAE = "Wan2.1_VAE.pth"
-SAMPLE_FILES = {"sample.safetensors", "trajectory.json", "source.mp4", "reference.mp4", "projection.mp4"}
+SAMPLE_FILES = {"sample.safetensors", "trajectory.json"}
+PREVIEW_FILES = {"source.mp4", "reference.mp4", "projection.mp4"}
 
 
 def load_json(path):
@@ -22,14 +23,15 @@ def load_json(path):
     return value
 
 
-def verify(directory, spec, required):
+def verify(directory, spec, required, optional=()):
     if (spec.get("schema"), spec.get("version"), spec.get("model")) != ("surfshot-assets-v1", VERSION, MODEL):
         raise ValueError(f"Expected {VERSION} assets for {MODEL}")
     records = spec.get("files")
     if not isinstance(records, list) or any(not isinstance(r, dict) for r in records):
         raise ValueError("Expected a list of file records")
-    if len(records) != len(required) or {r.get("filename") for r in records} != required:
-        raise ValueError(f"Expected one record per file in {sorted(required)}")
+    filenames = {r.get("filename") for r in records}
+    if len(records) != len(filenames) or not required <= filenames <= required.union(optional):
+        raise ValueError(f"Expected one record for each required file: {sorted(required)}")
     for record in records:
         path = directory / record["filename"]
         size, digest = record.get("bytes"), record.get("sha256")
@@ -57,7 +59,7 @@ def verify_sample(directory, sample, info):
     manifest = load_json(directory / "manifest.json")
     if any(manifest.get(k) != v for k, v in {"sample": sample, **info}.items()):
         raise ValueError(f"Manifest does not match {sample}")
-    verify(directory, manifest, SAMPLE_FILES)
+    verify(directory, manifest, SAMPLE_FILES, optional=PREVIEW_FILES)
     trajectory = load_json(directory / "trajectory.json")
     if trajectory.get("seed") != info["seed"] or any(
         len(trajectory.get(k, [])) != 49 for k in ("target_c2w", "target_K")

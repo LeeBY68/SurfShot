@@ -59,23 +59,23 @@ hf download Wan-AI/Wan2.1-T2V-14B Wan2.1_VAE.pth \
   --local-dir ../assets/weights
 ```
 
-The demo requires a prepared cache for each example. Put its `manifest.json`, `sample.safetensors`, `trajectory.json`, `source.mp4`, `projection.mp4`, and `reference.mp4` in `../assets/samples/<sample>/`.
-
-If you have the default sample archive, extract it next to the repository from the repository root.
+Download the prepared Mountain Hike example (`zoom47-4`) from GitHub Releases and extract it next to the repository. It contains the inference cache, camera trajectory, and asset manifest.
 
 ```sh
-tar -xf surfshot-quick-demo-v1-zoom47-4.tar -C ..
+curl -fL -o ../surfshot-quick-demo-v1-zoom47-4-inference.tar \
+  https://github.com/LeeBY68/SurfShot/releases/download/quick-demo-v1-assets/surfshot-quick-demo-v1-zoom47-4-inference.tar
+tar -xf ../surfshot-quick-demo-v1-zoom47-4-inference.tar -C ..
 ```
 
 ### 🎞️ Source Videos
 
-From the repository root, run the following command to download the [official Vista4D evaluation archive](https://huggingface.co/datasets/Eyeline-Labs/Vista4D-Eval-Data/resolve/f084674c1acfc6b9316b1391b50472e76de32997/eval_data.tar) (1.45 GB) once and extract all eight source videos. This command requires only Python 3.10 or later.
+To view the original videos, download the [official Vista4D evaluation archive](https://huggingface.co/datasets/Eyeline-Labs/Vista4D-Eval-Data/resolve/f084674c1acfc6b9316b1391b50472e76de32997/eval_data.tar) (1.45 GB) and extract the eight source videos with the command below. This step is optional for inference and requires only Python 3.10 or later.
 
 ```sh
 python3.10 scripts/download_sources.py --assets ../assets
 ```
 
-Videos are saved to `../assets/source-videos/<sample>/source.mp4`. If you already have the official archive, pass `--archive /path/to/eval_data.tar`. Use the prepared sample files above to run inference.
+Videos are saved to `../assets/source-videos/<sample>/source.mp4`. If you already have the official archive, pass `--archive /path/to/eval_data.tar`.
 
 ### ▶️ Run Inference
 
