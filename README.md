@@ -4,9 +4,9 @@
 
 Monash University
 
-[Paper](https://arxiv.org/abs/2612.18434) · [Project Page](https://leeby68.github.io/SurfShot/) · [Demo Video](https://www.youtube.com/watch?v=lrKsHTiK3wI)
+[Paper](https://arxiv.org/abs/2612.18434) · [Project Page](https://leeby68.github.io/SurfShot/)
 
-[![SurfShot Wave Turn bullet-time preview. Watch the demo.](images/surfshot-wave-turn-bullet-time.gif)](https://www.youtube.com/watch?v=lrKsHTiK3wI)
+[Watch the SurfShot demo on YouTube](https://www.youtube.com/watch?v=lrKsHTiK3wI)
 
 ## 📢 Updates
 
