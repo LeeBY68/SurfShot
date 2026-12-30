@@ -59,8 +59,6 @@ hf download Wan-AI/Wan2.1-T2V-14B Wan2.1_VAE.pth \
   --local-dir ../assets/weights
 ```
 
-If the SurfShot model repository requires authentication, run `hf auth login` with an account that has access before downloading.
-
 The demo requires a prepared cache for each example. Put its `manifest.json`, `sample.safetensors`, `trajectory.json`, `source.mp4`, `projection.mp4`, and `reference.mp4` in `../assets/samples/<sample>/`.
 
 If you have the default sample archive, extract it next to the repository from the repository root.
