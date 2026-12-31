@@ -24,8 +24,8 @@
 
 ## 📢 Updates
 
-- **December 30, 2026.** The SurfShot Quick Demo code was released.
-- **December 11, 2026.** SurfShot was submitted to arXiv.
+- 🎯 **December 30, 2026.** The SurfShot Quick Demo code was released.
+- 📄 **December 11, 2026.** SurfShot was submitted to arXiv.
 
 ## 🚀 TLDR
 
