@@ -36,9 +36,7 @@ SurfShot (Our **[UCPE](https://chengzhag.github.io/publication/ucpe/) 2.0**) int
 **Keep the scene aligned as the camera moves.** SurfShot anchors matches between source and target views to observed 3D surfaces and uses those matches in attention and at the start of generation.
 
 <p align="center">
-  <a href="images/surfshot-camera-geometry-rope.jpg"><img src="images/surfshot-camera-geometry-rope.jpg" width="48%" align="middle" alt="Source and target camera ray frames anchored to observed 3D surface points"></a>
-  &nbsp;
-  <a href="images/surfshot-surface-anchored-noise.jpg"><img src="images/surfshot-surface-anchored-noise.jpg" width="48%" align="middle" alt="Source noise anchored to a surface and projected into the target video frame"></a>
+  <a href="images/surfshot-camera-geometry-rope.jpg"><img src="images/surfshot-camera-geometry-rope.jpg" width="48%" align="middle" alt="Source and target camera ray frames anchored to observed 3D surface points"></a>&nbsp;<a href="images/surfshot-surface-anchored-noise.jpg"><img src="images/surfshot-surface-anchored-noise.jpg" width="48%" align="middle" alt="Source noise anchored to a surface and projected into the target video frame"></a>
 </p>
 
 **Camera–Geometry RoPE (left).** Moving each ray frame onto the surface it observes lets attention match the same 3D point across camera views.
