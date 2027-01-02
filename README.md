@@ -59,12 +59,12 @@ python -m pip install -r requirements.txt
 
 ### 📦 Prepare Assets
 
-Run these commands from the repository root to download both model weights into `../assets/weights/`.
+Run these commands from the repository root to download the model files into `../assets/weights/`.
 
 ```sh
 python -m pip install huggingface_hub
-hf download BoyingLi68/SurfShot-14B surfshot-14b.ckpt \
-  --revision 213cc2393b7d3276ddc542068def553834dd7150 \
+hf download BoyingLi68/SurfShot-14B surfshot-14b.ckpt config.json \
+  --revision fb6f2f3e6a456e4fcb56006fd583c3ddedc05b17 \
   --local-dir ../assets/weights
 hf download Wan-AI/Wan2.1-T2V-14B Wan2.1_VAE.pth \
   --revision a064a6c71f5be440641209c07bf2a5ce7a2ff5e4 \
